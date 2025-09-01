@@ -1,0 +1,68 @@
+﻿<div class="chat-container">
+    <!-- Left Sidebar: Online Users -->
+    <div class="users-list">
+        <h2>Online Users</h2>
+        <ul id="userList"></ul>
+    </div>
+
+    <!-- Right Chat Section -->
+    <div class="chat-box">
+        <h2>Chat</h2>
+        <div id="chatMessages" class="messages"></div>
+
+        <div class="chat-input">
+            <input type="text" id="txt" placeholder="Type a message..." />
+            <button id="btn" onclick="send()">Send</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/microsoft/signalr/dist/browser/signalr.js"></script>
+
+    <script>
+        var name = prompt("Enter your name:");
+
+        var con = new signalR.HubConnectionBuilder()
+            .withUrl("/chat?name=" + encodeURIComponent(name))
+            .build();
+
+        con.start().catch(function (err) {
+            return console.error(err.toString());
+        });
+
+        con.on("UpdateUserList", function (users) {
+            $("#userList").empty();
+            users.forEach(function (user) {
+                $("#userList").append('<li onclick="selectUser(\'' + user + '\')">' + user + '</li>');
+            });
+        });
+
+        con.on("ReceiveMessage", function (n, m) {
+            $("#chatMessages").append('<div class="message"><strong>' + n + ':</strong> ' + m + '</div>');
+        });
+
+        var selectedUser = null;
+
+        function selectUser(user) {
+            selectedUser = user;
+            $(".users-list li").removeClass("active");
+            $('li:contains("' + user + '")').addClass("active");
+        }
+
+        function send() {
+            var message = $("#txt").val();
+            if (selectedUser) {
+                con.invoke("SendMessage", selectedUser,name, message)
+                    .catch(function (err) {
+                        return console.error(err.toString());
+                    });
+                $("#txt").val("");
+            } 
+            else {
+                alert("Please select a user to chat with.");
+            }
+        }
+    </script>
+}
+ 

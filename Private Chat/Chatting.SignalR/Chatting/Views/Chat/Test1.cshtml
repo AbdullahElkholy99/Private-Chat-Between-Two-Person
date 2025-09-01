@@ -1,0 +1,189 @@
+﻿@{
+    ViewData["Title"] = "Test1";
+    Layout = "~/Views/Shared/_Layoutchat.cshtml";
+}
+<main class="container">
+    <section class="Chat-grid">
+        <div class="col">
+            <div class="sidebar">
+                <h2>Online Users</h2>
+                <input type="text" class="search" id="searchInput" placeholder="Search......" />
+                <div class="users-list">
+                    <ul id="userList" class="chat-list"></ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="chat-area">
+                <div class="chat-header">
+                    <img src="/Images/4x8lll.jpg" alt="Profile" />
+                    <div>
+                        <p class="name"></p>
+                        <p class="status"></p>
+                    </div>
+                </div>
+                <div class="chat-messages chat-box" id="chatMessages"></div>
+                <div class="chat-input">
+                    <input type="text" id="txt" placeholder="Type a message..." />
+                    <div class="actions">
+                        <button id="btn" onclick="send()">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+@section Scripts {
+    <script src="~/lib/microsoft/signalr/dist/browser/signalr.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const searchInput = document.getElementById("searchInput");
+
+            const currentUserId = '@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value';
+            const currentUserRole = '@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value';
+            const tokenUser = '@User.FindFirst("AccessToken")?.Value';
+
+            console.log("CurrentUserId:", currentUserId);
+            console.log("Role:", currentUserRole);
+            console.log("Token:", tokenUser);
+
+            let filenameUrl = "";
+            let role = "";
+
+            let imageUrl1 = "/images/4x6.jpg"; // fallback
+
+            const con = new signalR.HubConnectionBuilder()
+                .withUrl("https://physiocareapp.runasp.net/chatHub", {
+                    accessTokenFactory: () => tokenUser
+                })
+                .withAutomaticReconnect()
+                .build();
+
+            con.start().catch(err => console.error(err.toString()));
+
+            $.get("/Account/GetUserImage", function (data) {
+                filenameUrl = data.fileName;
+                role = data.role;
+                console.log("Filename:", filenameUrl, "Role:", role);
+            });
+
+            con.on("UpdateUserList", async function (users) {
+                $("#userList").empty();
+                for (const user of users) {
+                    if (user.userId && user.userName && user.userId.toLowerCase() !== currentUserId.toLowerCase()) {
+                      
+                        // git photo for each user
+                        try
+                        {
+                              const response = await fetch(`https://physiocareapp.runasp.net/api/v1/Upload/GetPhotoByUserIdOnlyAsync?userId=${user.userId}`);
+                            if (response.ok) {
+                                const imageBlobuser = await response.blob();
+                                imageUrl1 = URL.createObjectURL(imageBlobuser);
+                                console.log('image url1 : ',imageUrl1);
+                            } 
+                            else 
+                            {
+                                console.warn("Image 01 not found for user:", user.userName);
+                            }
+                        }
+                        catch (err)
+                        {
+                            console.error("Failed to fetch user image:", err);
+                        }
+                        const connectedAtFormatted = new Date(user.connectedAt).toLocaleString('en-GB', {
+                            day: '2-digit',
+                            month: '2-digit',
+                            year: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            hour12: false
+                        });
+                        $("#userList").append(
+                            `<li class="chat-item" data-id="${user.userId}" onclick="selectUser('${user.userId}')">
+                                <img src="${imageUrl1}" alt="profile" />
+                                <div>
+                                    <p class="name">${user.userName}</p>
+                                </div>
+                                <p>${connectedAtFormatted}</p>
+                            </li>`
+                        );
+                    }
+                }
+            });
+
+            let selectedUser = null;
+            let selectedUserName = null;
+
+            window.selectUser = function (userId)
+            {
+                selectedUser = userId;
+                const $selectedLi = $('li[data-id="' + userId + '"]');
+                selectedUserName = $selectedLi.find(".name").text();
+                const userImageUrl = $selectedLi.find("img").attr("src") || imageUrl;
+
+                $(".chat-header .name").text(selectedUserName);
+                $(".chat-header .status").text('Active Now');
+                $(".chat-header img").attr("src", userImageUrl);
+
+                $(".users-list li").removeClass("active");
+                $selectedLi.addClass("active");
+
+                if (!tokenUser) {
+                    alert("Access token not found. Please log in again.");
+                    return;
+                }
+
+               // Fetch chat messages
+                fetch(`https://physiocareapp.runasp.net/api/v1/Chat/get-all-messages?senderId=${currentUserId}&recipientId=${selectedUser}`, {
+                    method: "GET",
+                    headers: {
+                        "Authorization": `Bearer ${tokenUser}`,
+                        "Content-Type": "application/json"
+                    }
+                })
+                .then(response => response.ok ? response.json() : Promise.reject(response.statusText))
+                .then(messages => {
+                    console.log(messages);
+                    $("#chatMessages").empty();
+                    messages.forEach(msg => {
+                        const messageClass = (msg.senderId.toLowerCase() === currentUserId.toLowerCase()) ? "sent" : "received";
+                        $("<div>").addClass("message " + messageClass).text(msg.messageText).appendTo("#chatMessages");
+                    });
+                })
+                .catch(error => console.error("Failed to fetch messages:", error));
+            }
+
+            con.on("ReceiveMessage", function (name, message, senderId) {
+                const messageClass = (senderId === currentUserId) ? "sent" : "received";
+                $("#chatMessages").append(`<div class="message ${messageClass}">${message}</div>`);
+            });
+
+            window.send = function () {
+                const message = $("#txt").val();
+                if (selectedUser && message.trim() !== "") {
+                    const mess = {
+                        "RecipientId": selectedUser,
+                        "MessageText": message,
+                        "UserName": "Aliasd"
+                    };
+                    con.invoke("sendmessage", mess).catch(err => console.error(err.toString()));
+                    $("#txt").val("");
+                } else {
+                    alert("Please select a user and type a message.");
+                }
+            }
+
+            searchInput.addEventListener("keyup", function () {
+                const filter = searchInput.value.toLowerCase();
+                const chatItems = document.querySelectorAll(".chat-item");
+
+                chatItems.forEach(item => {
+                    const name = item.querySelector(".name").textContent.toLowerCase();
+                    item.style.display = name.includes(filter) ? "flex" : "none";
+                });
+            });
+        });
+    </script>
+}

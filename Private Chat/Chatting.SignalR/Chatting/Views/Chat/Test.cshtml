@@ -1,0 +1,315 @@
+﻿ @using Microsoft.AspNetCore.Mvc;
+
+@{
+    ViewData["Title"] = "Test";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Test</h1>
+
+<div class="chat-container">
+    <!-- Left Sidebar: Online Users -->
+    <div class="users-list">
+        <h2>Online Users</h2>
+        <ul id="userList"></ul>
+    </div>
+
+    <!-- Right Chat Section -->
+    <div class="chat-box">
+        <h2>Chat</h2>
+        <div id="chatMessages" class="messages"></div>
+
+        <div class="chat-input">
+            <input type="text" id="txt" placeholder="Type a message..." />
+            <button id="btn" onclick="send()">Send</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/microsoft/signalr/dist/browser/signalr.js"></script>
+
+    <script>
+        // Prompt for display name (not used by backend if Claims-based auth is used)
+        var name = prompt("Enter your name:");
+
+        // Start SignalR connection
+        var con = new signalR.HubConnectionBuilder()
+            .withUrl("/chatTest?name=" + encodeURIComponent(name))
+            .build();
+
+        con.start().catch(function (err) {
+            return console.error(err.toString());
+        });
+
+        // Update user list
+
+       con.on("UpdateUserList", function (users) {
+            $("#userList").empty();
+            users.forEach(function (user) 
+            {
+                if (user.userId && user.userName)
+                {
+                    $("#userList").append(
+                        '<li data-id="' + user.userId + '" onclick="selectUser(\'' + user.userId + '\')">' +
+                        user.userName +
+                        '</li>'
+                    );
+                }
+                else {
+                    console.warn("Invalid user object received:", user);
+                }
+            });
+        });
+ 
+
+        // Handle incoming messages
+        con.on("ReceiveMessage", function (n, m) {
+            $("#chatMessages").append(
+                '<div class="message"><strong>' + n + ':</strong> ' + m + '</div>'
+            );
+        });
+
+        // Track selected user
+        var selectedUser = null;
+        var selectedUserName = null; 
+
+        function selectUser(userId) {
+            selectedUser = userId;
+           // 👇 Get the user name from the selected <li>
+            selectedUserName = $('li[data-id="' + userId + '"]').text();
+
+            $(".users-list li").removeClass("active");
+            $('li[data-id="' + userId + '"]').addClass("active");
+
+            // Fetch message history from the server
+            $.get("/Chat/GetMessageHistory?userId=" + userId, function (messages) 
+            {
+                $("#chatMessages").empty();
+                messages.forEach(function (msg)
+                {
+                    $("#chatMessages").append(
+                        '<div class="message"><strong>' + (msg.senderId === currentUserId ? "You" : "Them") + ':</strong> ' + msg.message + '</div>'
+                    );
+                });
+            });
+
+
+        }
+
+
+        function send() {
+            var message = $("#txt").val();
+            if (selectedUser && message.trim() !== "") {
+                 con.invoke("SendMessage", selectedUser, selectedUserName, message)
+                    .catch(function (err) {
+                        return console.error(err.toString());
+                    });
+                $("#txt").val("");
+            } else {
+                alert("Please select a user and type a message.");
+            }
+        }
+    </script>
+}
+ 
+@*
+
+<nav class="navbar">
+    <div class="navbar-container">
+        <div class="logo">Chat App</div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Messages</a></li>
+            <li><a href="#">Profile</a></li>
+            <li><a href="#">Logout</a></li>
+        </ul>
+    </div>
+</nav>
+
+
+
+<main class="container">
+    <section class="Chat-grid">
+        <div class="col">
+            <div class="sidebar">
+                <input type="text" class="search" id="searchInput" placeholder="Search......" />
+
+                <ul class="chat-list" id="chatList">
+
+                    <!-- <li class="chat-item active" >
+                        <img src="/Images/52.jpg" alt="Profile" />
+                        <div>
+                            <p class="name">Jennifer Fritz</p>
+                            <p class="msg-preview">I'm looking to work with a designer that...</p>
+                        </div>
+                        <span class="time">3:15 PM</span>
+                    </li>
+                    <li class="chat-item ">
+                        <img src="/Images/53.jpg" alt="Profile" />
+                        <div>
+                            <p class="name">Laney Gray</p>
+                            <p class="msg-preview">Individuals and interactions over...</p>
+                        </div>
+                        <span class="time">5:15 PM</span>
+                    </li> -->
+
+
+                </ul>
+            </div>
+
+        </div>
+
+
+        <div class="col">
+            <div class="chat-area">
+                <div class="chat-header">
+                    <img src="/Images/52.jpg" alt="Profile" />
+                    <div>
+                        <p class="name">Jennifer Fritz</p>
+                        <p class="status">Active Now</p>
+                    </div>
+                </div>
+
+                <div class="chat-messages">
+                    <!-- <div class="message received">
+                        <p>Your story continues on mobile...</p>
+                        <span class="time">3:15 PM</span>
+                    </div>
+                    <div class="message sent">
+                        <p>I’ve always been on the fringe...</p>
+                        <span class="time">3:18 PM</span>
+                    </div>
+                    <div class="message received">
+                        <p>Can you send the file of Losra United Group?</p>
+                        <span class="time">3:21 PM</span>
+                    </div>
+                    <div class="message sent">
+                        <p>Yeah sure. Here it is.</p>
+                        <span class="time">3:25 PM</span>
+                    </div> -->
+                </div>
+
+                <div class="chat-input">
+                    <input type="text" id="txt" placeholder="Type a message..." />
+                    <div class="actions">
+                        <button id="btn" onclick="send()">Send</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        </div>
+
+    </section>
+</main>
+
+
+
+@section Scripts {
+    <script src="~/lib/microsoft/signalr/dist/browser/signalr.js"></script>
+
+    <script>
+            // Prompt for display name (not used by backend if Claims-based auth is used)
+            var name = prompt("Enter your name:");
+
+            // Start SignalR connection
+            var con = new signalR.HubConnectionBuilder()
+                .withUrl("/chatTest?name=" + encodeURIComponent(name))
+                .build();
+
+            con.start().catch(function (err) {
+                return console.error(err.toString());
+            });
+
+            // Update user list
+
+        con.on("UpdateUserList", function (users) {
+                $("#userList").empty();
+                users.forEach(function (user)
+                {
+                    if (user.userId && user.userName)
+                    {
+                        $("#userList").append(
+                            '<li data-id="' + user.userId + '" onclick="selectUser(\'' + user.userId + '\')">' +
+                            user.userName +
+                            '</li>'
+                        );
+                    }
+                    else {
+                        console.warn("Invalid user object received:", user);
+                    }
+                });
+            });
+
+
+            // Handle incoming messages
+            con.on("ReceiveMessage", function (n, m) {
+                $("#chatMessages").append(
+                    '<div class="message"><strong>' + n + ':</strong> ' + m + '</div>'
+                );
+            });
+
+            // Track selected user
+            var selectedUser = null;
+            var selectedUserName = null;
+
+            function selectUser(userId) {
+                selectedUser = userId;
+            // 👇 Get the user name from the selected <li>
+                selectedUserName = $('li[data-id="' + userId + '"]').text();
+
+                $(".users-list li").removeClass("active");
+                $('li[data-id="' + userId + '"]').addClass("active");
+
+                // Fetch message history from the server
+                $.get("/Chat/GetMessageHistory?userId=" + userId, function (messages)
+                {
+                    $("#chatMessages").empty();
+                    messages.forEach(function (msg)
+                    {
+                        $("#chatMessages").append(
+                            '<div class="message"><strong>' + (msg.senderId === currentUserId ? "You" : "Them") + ':</strong> ' + msg.message + '</div>'
+                        );
+                    });
+                });
+
+
+            }
+
+
+            function send() {
+                var message = $("#txt").val();
+                if (selectedUser && message.trim() !== "") {
+                    con.invoke("SendMessage", selectedUser, selectedUserName, message)
+                        .catch(function (err) {
+                            return console.error(err.toString());
+                        });
+                    $("#txt").val("");
+                } else {
+                    alert("Please select a user and type a message.");
+                }
+            }
+
+
+        const chatItems = document.querySelectorAll(".chat-item");
+
+        searchInput.addEventListener("keyup", function () {
+
+        const filter = searchInput.value.toLowerCase();
+
+        chatItems.forEach(item => {
+
+        const name = item.querySelector(".name").textContent.toLowerCase();
+        const message = item.querySelector(".msg-preview").textContent.toLowerCase();
+
+        if (name.includes(filter)) {
+        item.style.display = "flex";
+        } else {
+        item.style.display = "none";
+        }
+        });
+        });
+    </script>
+    }
+ *@

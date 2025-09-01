@@ -1,0 +1,108 @@
+﻿.chat-container {
+    display: flex;
+    width: 80%;
+    margin: 20px auto;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Left Sidebar */
+.users-list {
+    width: 30%;
+    background: #f4f4f4;
+    padding: 15px;
+    border-right: 1px solid #ccc;
+}
+
+    .users-list h2 {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .users-list ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .users-list li {
+        padding: 10px;
+        cursor: pointer;
+        border-radius: 5px;
+        margin-bottom: 5px;
+        background: #fff;
+        transition: 0.3s;
+    }
+
+        .users-list li:hover,
+        .users-list li.active {
+            background: #007bff;
+            color: #fff;
+        }
+
+/* Right Chat Section */
+.chat-box {
+    width: 70%;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+    .chat-box h2 {
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+.messages {
+    flex-grow: 1;
+    height: 300px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    padding: 10px;
+    background: #fafafa;
+    border-radius: 5px;
+}
+
+.message {
+    padding: 8px;
+    margin: 5px 0;
+    border-radius: 5px;
+    background: #e1e1e1;
+}
+
+    .message strong {
+        color: #333;
+    }
+
+.chat-input {
+    display: flex;
+    margin-top: 10px;
+}
+
+    .chat-input input {
+        width : 100%;
+        flex-grow: 1;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        outline: none;
+    }
+
+    .chat-input button {
+        width: 10%;
+        padding: 8px 15px;
+        border: none;
+        background: #007bff;
+        color: white;
+        border-radius: 5px;
+        margin-left: 5px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .chat-input button:hover {
+            background: #0056b3;
+        }
+
+ /**********************************/ 

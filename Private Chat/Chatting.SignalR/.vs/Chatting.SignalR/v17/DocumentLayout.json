@@ -1,0 +1,107 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "H:\\01_DotNet\\01_API\\04_SignalR\\My Projects\\Chatting\\Real_Time_Apps\\Private Chat\\Chatting.SignalR\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{D6B70891-D808-4353-94C1-2F7EB80DC157}|Chatting\\Chatting.csproj|h:\\01_dotnet\\01_api\\04_signalr\\my projects\\chatting\\real_time_apps\\private chat\\chatting.signalr\\chatting\\views\\chat\\test1.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D6B70891-D808-4353-94C1-2F7EB80DC157}|Chatting\\Chatting.csproj|solutionrelative:chatting\\views\\chat\\test1.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D6B70891-D808-4353-94C1-2F7EB80DC157}|Chatting\\Chatting.csproj|h:\\01_dotnet\\01_api\\04_signalr\\my projects\\chatting\\real_time_apps\\private chat\\chatting.signalr\\chatting\\hubs\\chattesthub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D6B70891-D808-4353-94C1-2F7EB80DC157}|Chatting\\Chatting.csproj|solutionrelative:chatting\\hubs\\chattesthub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D6B70891-D808-4353-94C1-2F7EB80DC157}|Chatting\\Chatting.csproj|h:\\01_dotnet\\01_api\\04_signalr\\my projects\\chatting\\real_time_apps\\private chat\\chatting.signalr\\chatting\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D6B70891-D808-4353-94C1-2F7EB80DC157}|Chatting\\Chatting.csproj|solutionrelative:chatting\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D6B70891-D808-4353-94C1-2F7EB80DC157}|Chatting\\Chatting.csproj|h:\\01_dotnet\\01_api\\04_signalr\\my projects\\chatting\\real_time_apps\\private chat\\chatting.signalr\\chatting\\wwwroot\\css\\chat1.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{D6B70891-D808-4353-94C1-2F7EB80DC157}|Chatting\\Chatting.csproj|solutionrelative:chatting\\wwwroot\\css\\chat1.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D6B70891-D808-4353-94C1-2F7EB80DC157}|Chatting\\Chatting.csproj|h:\\01_dotnet\\01_api\\04_signalr\\my projects\\chatting\\real_time_apps\\private chat\\chatting.signalr\\chatting\\views\\shared\\_layoutchat.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D6B70891-D808-4353-94C1-2F7EB80DC157}|Chatting\\Chatting.csproj|solutionrelative:chatting\\views\\shared\\_layoutchat.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 511,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ChatTestHub.cs",
+              "DocumentMoniker": "H:\\01_DotNet\\01_API\\04_SignalR\\My Projects\\Chatting\\Real_Time_Apps\\Private Chat\\Chatting.SignalR\\Chatting\\hubs\\ChatTestHub.cs",
+              "RelativeDocumentMoniker": "Chatting\\hubs\\ChatTestHub.cs",
+              "ToolTip": "H:\\01_DotNet\\01_API\\04_SignalR\\My Projects\\Chatting\\Real_Time_Apps\\Private Chat\\Chatting.SignalR\\Chatting\\hubs\\ChatTestHub.cs",
+              "RelativeToolTip": "Chatting\\hubs\\ChatTestHub.cs",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAowFMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-08T22:39:03.647Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Test1.cshtml",
+              "DocumentMoniker": "H:\\01_DotNet\\01_API\\04_SignalR\\My Projects\\Chatting\\Real_Time_Apps\\Private Chat\\Chatting.SignalR\\Chatting\\Views\\Chat\\Test1.cshtml",
+              "RelativeDocumentMoniker": "Chatting\\Views\\Chat\\Test1.cshtml",
+              "ToolTip": "H:\\01_DotNet\\01_API\\04_SignalR\\My Projects\\Chatting\\Real_Time_Apps\\Private Chat\\Chatting.SignalR\\Chatting\\Views\\Chat\\Test1.cshtml",
+              "RelativeToolTip": "Chatting\\Views\\Chat\\Test1.cshtml",
+              "ViewState": "AgIAAF0AAAAAAAAAAAAAAGQAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-09T15:45:54.093Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "chat1.css",
+              "DocumentMoniker": "H:\\01_DotNet\\01_API\\04_SignalR\\My Projects\\Chatting\\Real_Time_Apps\\Private Chat\\Chatting.SignalR\\Chatting\\wwwroot\\css\\chat1.css",
+              "RelativeDocumentMoniker": "Chatting\\wwwroot\\css\\chat1.css",
+              "ToolTip": "H:\\01_DotNet\\01_API\\04_SignalR\\My Projects\\Chatting\\Real_Time_Apps\\Private Chat\\Chatting.SignalR\\Chatting\\wwwroot\\css\\chat1.css",
+              "RelativeToolTip": "Chatting\\wwwroot\\css\\chat1.css",
+              "ViewState": "AgIAAFABAAAAAAAAAAA0wFsBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-06-16T00:20:51.365Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_Layoutchat.cshtml",
+              "DocumentMoniker": "H:\\01_DotNet\\01_API\\04_SignalR\\My Projects\\Chatting\\Real_Time_Apps\\Private Chat\\Chatting.SignalR\\Chatting\\Views\\Shared\\_Layoutchat.cshtml",
+              "RelativeDocumentMoniker": "Chatting\\Views\\Shared\\_Layoutchat.cshtml",
+              "ToolTip": "H:\\01_DotNet\\01_API\\04_SignalR\\My Projects\\Chatting\\Real_Time_Apps\\Private Chat\\Chatting.SignalR\\Chatting\\Views\\Shared\\_Layoutchat.cshtml",
+              "RelativeToolTip": "Chatting\\Views\\Shared\\_Layoutchat.cshtml",
+              "ViewState": "AgIAAFkAAAAAAAAAAABSwA4AAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-06-15T13:17:25.298Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "H:\\01_DotNet\\01_API\\04_SignalR\\My Projects\\Chatting\\Real_Time_Apps\\Private Chat\\Chatting.SignalR\\Chatting\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Chatting\\Controllers\\AccountController.cs",
+              "ToolTip": "H:\\01_DotNet\\01_API\\04_SignalR\\My Projects\\Chatting\\Real_Time_Apps\\Private Chat\\Chatting.SignalR\\Chatting\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Chatting\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAKgAAAAAAAAAAAAYwLYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-12T10:27:09.505Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
